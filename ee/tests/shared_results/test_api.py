@@ -172,6 +172,8 @@ async def test_public_read_uses_the_same_404_for_invalid_and_missing_tokens() ->
         {"prompt": "p" * 4_001, "response": "ok"},
         {"prompt": "ok", "response": "r" * 12_001},
         {"prompt": "ok", "response": "ok", "raw_secret": "no"},
+        {"prompt": "hi\x00", "response": "ok"},
+        {"prompt": "ok", "response": "\x00"},
     ],
 )
 def test_create_rejects_unbounded_blank_or_extra_input(payload: dict[str, str]) -> None:
