@@ -37,6 +37,9 @@ class SharedResultCreate(BaseModel):
     @field_validator("prompt", "response")
     @classmethod
     def reject_blank_text(cls, value: str) -> str:
+        if "\x00" in value:
+            # PostgreSQL text columns cannot store NUL.
+            raise ValueError("shared text cannot contain NUL characters")
         if not value.strip():
             raise ValueError("shared text cannot be blank")
         return value
