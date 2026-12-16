@@ -162,6 +162,15 @@ async def test_an_organization_holds_ten_sets(db, test_org) -> None:
                 {"name": "b", "kind": "name"},
             ],
         },
+        {"name": "x\x00", "kind": "fingerprints"},
+        {
+            "name": "x",
+            "kind": "records",
+            "fields": [
+                {"name": "a\x00", "kind": "token", "primary": True},
+                {"name": "b", "kind": "name"},
+            ],
+        },
     ],
 )
 def test_a_set_definition_is_refused_when_it_cannot_be_matched(payload) -> None:

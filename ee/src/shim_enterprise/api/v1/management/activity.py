@@ -58,6 +58,7 @@ from shim_enterprise.api.v1.management._common import (
     _aware,
     _BINARY,
     _MAX_SYNC_REQUEST_EXPORT_ROWS,
+    _NO_NUL,
     _own_or_administered_key,
     _sync_window,
     _tenant_id,
@@ -151,7 +152,10 @@ CompletionOutcomeFilter = Literal[CompletionOutcome, "none"]
 _ModelFilter = Annotated[
     str | None,
     Query(
-        min_length=1, max_length=255, description="Case-insensitive model substring."
+        min_length=1,
+        max_length=255,
+        pattern=_NO_NUL,
+        description="Case-insensitive model substring.",
     ),
 ]
 _TagFilter = Annotated[
@@ -159,6 +163,7 @@ _TagFilter = Annotated[
     Query(
         min_length=1,
         max_length=settings.COST_TAG_MAX_LENGTH,
+        pattern=_NO_NUL,
         description="Case-insensitive substring of any request tag.",
     ),
 ]
@@ -167,6 +172,7 @@ _CostCenterFilter = Annotated[
     Query(
         min_length=1,
         max_length=settings.COST_TAG_MAX_LENGTH,
+        pattern=_NO_NUL,
         description="Case-insensitive cost center substring.",
     ),
 ]
@@ -185,6 +191,7 @@ _AttemptGroupFilter = Annotated[
     Query(
         min_length=1,
         max_length=255,
+        pattern=_NO_NUL,
         description="Only the attempts of one client request: the first attempt's "
         "request id.",
     ),
@@ -493,7 +500,9 @@ async def list_requests(
         alias="status",
     ),
     model: _ModelFilter = None,
-    request_id: str | None = Query(default=None, min_length=1, max_length=255),
+    request_id: str | None = Query(
+        default=None, min_length=1, max_length=255, pattern=_NO_NUL
+    ),
     api_key_id: Annotated[UUID | None, Query()] = None,
     pii_detected: bool | None = Query(default=None),
     tag: _TagFilter = None,
@@ -864,7 +873,9 @@ async def export_requests(
     end: datetime | None = Query(default=None),
     status_filter: RequestActivityStatus | None = Query(default=None, alias="status"),
     model: _ModelFilter = None,
-    request_id: str | None = Query(default=None, min_length=1, max_length=255),
+    request_id: str | None = Query(
+        default=None, min_length=1, max_length=255, pattern=_NO_NUL
+    ),
     api_key_id: Annotated[UUID | None, Query()] = None,
     pii_detected: bool | None = Query(default=None),
     tag: _TagFilter = None,

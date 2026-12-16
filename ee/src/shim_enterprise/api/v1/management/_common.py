@@ -67,6 +67,9 @@ _ATTACHMENT = {
 }
 
 
+# PostgreSQL text cannot hold NUL.
+_NO_NUL = r"^[^\x00]*$"
+
 _MAX_SYNC_WINDOW = timedelta(days=31)
 _MAX_SYNC_REQUEST_EXPORT_ROWS = 10_000
 

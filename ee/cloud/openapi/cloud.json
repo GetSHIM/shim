@@ -14943,6 +14943,7 @@
           "name": {
             "maxLength": 100,
             "minLength": 1,
+            "pattern": "^[^\\x00]*$",
             "title": "Name",
             "type": "string"
           }
@@ -15083,6 +15084,7 @@
           "name": {
             "maxLength": 64,
             "minLength": 1,
+            "pattern": "^[^\\x00]*$",
             "title": "Name",
             "type": "string"
           },
@@ -29311,6 +29313,7 @@
                 {
                   "maxLength": 255,
                   "minLength": 1,
+                  "pattern": "^[^\\x00]*$",
                   "type": "string"
                 },
                 {
@@ -30396,6 +30399,7 @@
                 {
                   "maxLength": 255,
                   "minLength": 1,
+                  "pattern": "^[^\\x00]*$",
                   "type": "string"
                 },
                 {
@@ -30415,6 +30419,7 @@
                 {
                   "maxLength": 255,
                   "minLength": 1,
+                  "pattern": "^[^\\x00]*$",
                   "type": "string"
                 },
                 {
@@ -30467,6 +30472,7 @@
                 {
                   "maxLength": 64,
                   "minLength": 1,
+                  "pattern": "^[^\\x00]*$",
                   "type": "string"
                 },
                 {
@@ -30487,6 +30493,7 @@
                 {
                   "maxLength": 64,
                   "minLength": 1,
+                  "pattern": "^[^\\x00]*$",
                   "type": "string"
                 },
                 {
@@ -30592,6 +30599,7 @@
                 {
                   "maxLength": 255,
                   "minLength": 1,
+                  "pattern": "^[^\\x00]*$",
                   "type": "string"
                 },
                 {
@@ -30849,6 +30857,7 @@
                 {
                   "maxLength": 255,
                   "minLength": 1,
+                  "pattern": "^[^\\x00]*$",
                   "type": "string"
                 },
                 {
@@ -30868,6 +30877,7 @@
                 {
                   "maxLength": 255,
                   "minLength": 1,
+                  "pattern": "^[^\\x00]*$",
                   "type": "string"
                 },
                 {
@@ -30920,6 +30930,7 @@
                 {
                   "maxLength": 64,
                   "minLength": 1,
+                  "pattern": "^[^\\x00]*$",
                   "type": "string"
                 },
                 {
@@ -30940,6 +30951,7 @@
                 {
                   "maxLength": 64,
                   "minLength": 1,
+                  "pattern": "^[^\\x00]*$",
                   "type": "string"
                 },
                 {
@@ -31045,6 +31057,7 @@
                 {
                   "maxLength": 255,
                   "minLength": 1,
+                  "pattern": "^[^\\x00]*$",
                   "type": "string"
                 },
                 {
