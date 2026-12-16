@@ -2261,6 +2261,34 @@ async def test_requests_filter_by_api_key_without_widening_member_scope(
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("path", "param"),
+    [
+        (path, param)
+        for path in (
+            "/api/v1/management/requests",
+            "/api/v1/management/requests/export",
+        )
+        for param in ("model", "request_id", "tag", "cost_center", "attempt_group_id")
+    ],
+)
+async def test_request_text_filters_refuse_a_nul_character(path, param) -> None:
+    application = FastAPI()
+    application.include_router(management_router, prefix="/api/v1")
+    application.dependency_overrides[enterprise_deps.get_current_user] = lambda: (
+        SimpleNamespace(id=uuid4(), organization_id=uuid4(), role="owner")
+    )
+    application.dependency_overrides[get_db] = lambda: None
+
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=application), base_url="http://test"
+    ) as client:
+        response = await client.get(path, params={param: "a\x00b"})
+
+    assert response.status_code == 422
+
+
+@pytest.mark.asyncio
 async def test_requests_filter_by_task_id_within_the_tenant_and_member_scope(
     db, test_user_with_org, test_api_key, test_tier
 ) -> None:

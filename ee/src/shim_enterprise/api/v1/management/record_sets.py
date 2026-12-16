@@ -49,6 +49,7 @@ from shim_enterprise.policy.plans import (
 )
 from shim_enterprise.tenants.permissions import Permission
 from shim_enterprise.api.v1.management._common import (
+    _NO_NUL,
     _only,
     _record_privacy_relaxed,
     _tenant_id,
@@ -80,7 +81,7 @@ _HASH = re.compile(r"[0-9a-f]{16}")
 class RecordSetFieldSpec(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    name: str = Field(min_length=1, max_length=64)
+    name: str = Field(min_length=1, max_length=64, pattern=_NO_NUL)
     kind: Literal["tckn", "vkn", "iban", "email", "phone", "digits", "token", "name"]
     primary: bool = False
     length: tuple[int, int] | None = Field(
@@ -101,7 +102,7 @@ class RecordSetFieldSpec(BaseModel):
 class RecordSetCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    name: str = Field(min_length=1, max_length=100)
+    name: str = Field(min_length=1, max_length=100, pattern=_NO_NUL)
     kind: Literal["records", "fingerprints"]
     label: str = Field(
         default="RECORD",
